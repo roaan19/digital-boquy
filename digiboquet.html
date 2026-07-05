@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Flower & Letter Gift</title>
+    <style>
+        :root {
+            --primary-color: #ff758c;
+            --bg-color: #fff5f6;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        h1 { font-size: 24px; color: #d63384; margin-bottom: 20px; }
+        label { display: block; text-align: left; margin: 10px 0 5px; font-weight: 600; }
+        
+        /* Grid selector for flowers */
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .flower-option {
+            font-size: 30px;
+            padding: 10px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .flower-option.selected {
+            border-color: var(--primary-color);
+            background-color: #ffeef1;
+            transform: scale(1.05);
+        }
+
+        /* Form elements */
+        input[type="color"] {
+            width: 100%;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            resize: none;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+        textarea:focus { border-color: var(--primary-color); outline: none; }
+        
+        button {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+        button:active { transform: scale(0.98); }
+
+        /* Output / Share Section */
+        .share-section { display: none; margin-top: 20px; padding-top: 20px; border-top: 2px dashed #eee; }
+        .share-buttons { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-share { text-decoration: none; color: white; padding: 10px; border-radius: 8px; font-size: 14px; flex: 1; font-weight: bold; display: inline-block;}
+        .whatsapp { background-color: #25D366; }
+        .instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .copy-btn { background-color: #6c757d; color: white; cursor: pointer; padding: 10px; border-radius: 8px; flex: 1; font-weight: bold; font-size: 14px;}
+
+        /* Recipient Display Screen */
+        .display-screen { display: none; text-align: center; width: 100%; }
+        .flower-display { font-size: 80px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+        .letter-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: left;
+            white-space: pre-wrap;
+            font-size: 16px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CREATION SCREEN -->
+    <div id="creator-screen" class="container">
+        <h1>💐 Create a Digital Flower Gift</h1>
+        
+        <label>1. Pick a Flower</label>
+        <div class="flower-grid">
+            <div class="flower-option selected" onclick="selectFlower('🌹', this)">🌹</div>
+            <div class="flower-option" onclick="selectFlower('🌸', this)">🌸</div>
+            <div class="flower-option" onclick="selectFlower('💐', this)">💐</div>
+            <div class="flower-option" onclick="selectFlower('🌻', this)">🌻</div>
+            <div class="flower-option" onclick="selectFlower('🌷', this)">🌷</div>
+            <div class="flower-option" onclick="selectFlower('🌼', this)">🌼</div>
+            <div class="flower-option" onclick="selectFlower('🪻', this)">🪻</div>
+            <div class="flower-option" onclick="selectFlower('🌺', this)">🌺</div>
+        </div>
+
+        <label>2. Choose Theme Color</label>
+        <input type="color" id="theme-color" value="#ff758c">
+
+        <label>3. Write Your Letter</label>
+        <textarea id="letter-text" placeholder="Type your sweet message here..."></textarea>
+
+        <button onclick="generateLink()">✨ Generate Share Link</button>
+
+        <div id="share-section" class="share-section">
+            <p style="font-size: 14px; color:#666;">Your customized gift link is ready!</p>
+            <div class="share-buttons">
+                <div class="copy-btn" onclick="copyLink()">📋 Copy Link</div>
+                <a id="whatsapp-link" class="btn-share whatsapp" target="_blank">WhatsApp</a>
+                <a id="insta-link" class="btn-share instagram" target="_blank">Instagram DM</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- RECIPIENT DISPLAY SCREEN -->
+    <div id="recipient-screen" class="container display-screen">
+        <div class="flower-display" id="view-flower">🌹</div>
+        <div class="letter-card" id="view-letter">Your letter loads here...</div>
+        <button onclick="window.location.href = window.location.pathname" style="margin-top:25px; background: #6c757d;">Create Your Own 💐</button>
+    </div>
+
+    <script>
+        let selectedFlower = '🌹';
+
+        function selectFlower(flower, element) {
+            document.querySelectorAll('.flower-option').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedFlower = flower;
+        }
+
+        function generateLink() {
+            const message = document.getElementById('letter-text').value;
+            const color = document.getElementById('theme-color').value;
+
+            if(!message.trim()) {
+                alert("Please write a message first!");
+                return;
+            }
+
+            // package data securely into URL string parameters
+            const dataObj = { f: selectedFlower, c: color, m: message };
+            const base64Data = btoa(unescape(encodeURIComponent(JSON.stringify(dataObj))));
+            const shareUrl = window.location.origin + window.location.pathname + '?gift=' + base64Data;
+
+            // Show share box
+            document.getElementById('share-section').style.display = 'block';
+            
+            // Setup sharing triggers
+            document.getElementById('whatsapp-link').href = `https://api.whatsapp.com/send?text=${encodeURIComponent("I made a digital flower & letter for you! Open it here: " + shareUrl)}`;
+            document.getElementById('insta-link').href = `https://www.instagram.com/direct/inbox/`; // Instagram directly defaults to inbox setup due to web API layout
+            
+            // Save link on window object for easy copy access
+            window.generatedShareUrl = shareUrl;
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.generatedShareUrl);
+            alert("Link copied to clipboard! You can now paste it into Instagram or WhatsApp.");
+        }
+
+        // On Load Checklist: Detect if visitor is viewing a gift or making one
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const giftData = urlParams.get('gift');
+
+            if (giftData) {
+                try {
+                    // Decrypt url string package back to legible layouts
+                    const decodedData = JSON.parse(decodeURIComponent(escape(atob(giftData))));
+                    
+                    // Show target elements & hide creator UI components
+                    document.getElementById('creator-screen').style.display = 'none';
+                    document.getElementById('recipient-screen').style.display = 'block';
+                    
+                    // Set elements
+                    document.getElementById('view-flower').innerText = decodedData.f;
+                    document.getElementById('view-letter').innerText = decodedData.m;
+                    document.documentElement.style.setProperty('--primary-color', decodedData.c);
+                    document.documentElement.style.setProperty('--bg-color', decodedData.c + '15'); // soft opacity background
+                    
+                } catch(e) {
+                    alert("Oops! This gift link seems broken.");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
